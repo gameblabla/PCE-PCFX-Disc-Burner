@@ -32,5 +32,6 @@ agent or grant the current user optical-drive permissions.
 
 ## Status
 
-Hobby tooling for homebrew PC-FX discs. Writing a disc is irreversible: use fresh
-blank CD-R media, and read `burning-gui/README.md` before the first burn.
+I've used this quite extensively to burn my discs for PC-FX quite extensively.
+I did encounter a few errors at times so i can't guarantee its fully glitch-free !
+Read `burning-gui/README.md` before the first burn.
