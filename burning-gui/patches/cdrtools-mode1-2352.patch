@@ -1,0 +1,19 @@
+--- a/cdrecord/cue.c
++++ b/cdrecord/cue.c
+@@ -1105,6 +1105,11 @@
+-		/*
+-		 * XXX Sector Size == 2352 ???
+-		 * XXX It seems that there exist bin/cue pairs with this value
+-		 */
+-		if (secsize != 2048)
++		/*
++		 * A MODE1/2352 CUE track contains complete raw sectors, just like
++		 * MODE2/2352. Preserve those sectors instead of treating them as
++		 * 2048-byte user-data sectors.
++		 */
++		if (secsize == 2352) {
++			sp->sectype |= ST_MODE_RAW;
++			sp->dbtype = DB_RAW;
++			sp->dataoff = 0;
++		} else if (secsize != 2048)
+ 			cueabort(_("Unsupported sector size %ld for data"), secsize);

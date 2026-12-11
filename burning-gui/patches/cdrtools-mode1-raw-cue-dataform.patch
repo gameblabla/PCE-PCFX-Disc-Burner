@@ -1,0 +1,20 @@
+--- a/cdrecord/drv_mmc.c
++++ b/cdrecord/drv_mmc.c
+@@ -2627,6 +2627,17 @@
+ 			 */
+ 			df = 0x21;
+ 		}
++		if (trackp[i].tracktype == TOC_ROM &&
++		    trackp[i].sectype   == (SECT_ROM|ST_MODE_RAW)) {
++			/*
++			 * CUE with MODE1/2352 keeps the raw 2352-byte sectors
++			 * (dbtype == DB_RAW), but the cue entry must describe
++			 * Mode 1 data. DB_RAW would send data form 0x00, which
++			 * does not match the data control of this track.
++			 * cdrdao uses 0x10 for MODE1_RAW tracks as well.
++			 */
++			df = 0x10;
++		}
+ 
+ 		if (trackp[i].isrc) {	/* MCN or ISRC */
+ 			ncue += 2;

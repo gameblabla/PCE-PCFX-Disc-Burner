@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+export LD_LIBRARY_PATH="$APP_DIR/usr/lib"
+export QT_PLUGIN_PATH="$APP_DIR/usr/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$APP_DIR/usr/plugins/platforms"
+export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-xdgdesktopportal}"
+
+exec "$APP_DIR/usr/bin/pce-disc-burner" "$@"

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PC Engine / PC-FX Disc Burner
+GenericName=Optical Disc Burner
+Comment=Burn PC Engine and PC-FX homebrew CUE images
+Exec=pce-disc-burner
+Icon=pc-engine-pc-fx-disc-burner
+Terminal=false
+Categories=AudioVideo;DiscBurning;
+StartupNotify=true

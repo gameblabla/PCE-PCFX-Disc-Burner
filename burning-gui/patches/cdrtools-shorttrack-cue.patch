@@ -1,0 +1,13 @@
+--- a/cdrecord/cdrecord.c
++++ b/cdrecord/cdrecord.c
+@@ -4413,6 +4413,11 @@
+ 		if (pad)
+ 			trackp[0].flags |= TI_PAD;
++		/* Carry -shorttrack into the CUE-generated track flags. */
++		if (shorttrack && (*flagsp & (F_SAO|F_RAW)) != 0)
++			trackp[0].flags |= TI_SHORT_TRACK;
++		if (noshorttrack)
++			trackp[0].flags &= ~TI_SHORT_TRACK;
+ 		if (tracks > 0) {
+ 			errmsgno(EX_BAD, _("No tracks allowed with the cuefile= option.\n"));
+ 			susage(EX_BAD);
